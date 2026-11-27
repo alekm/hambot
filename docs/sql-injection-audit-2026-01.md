@@ -1,5 +1,8 @@
 # SQL Injection Security Audit Report
 
+> Snapshot from 2026-01-03. It covers the database code as it was then; the code has changed since, so treat the
+> verdict below as historical, not as a statement about the current code.
+
 **Date:** 2026-01-03
 **Auditor:** Claude Code
 **Scope:** All SQL queries in `database/models.py` and `database/connection.py`

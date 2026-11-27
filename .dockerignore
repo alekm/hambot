@@ -26,7 +26,7 @@ __pycache__/
 # Tooling and docs not needed at runtime
 .claude/
 CLAUDE.md
-SECURITY_AUDIT.md
+docs/
 README.md
 LICENSE
 compose.yml
