@@ -211,7 +211,7 @@ except Exception as ex:
 bot.owner_id = int(config['ownerId'])
 bot.start_time = time.time()
 bot.config = config
-bot.version = "2.2.0"  # Bot version for reporting
+bot.version = "2.2.1"  # Bot version for reporting
 
 # Initialize reporter
 reporter = BotReporter(bot)
@@ -262,8 +262,10 @@ except ConnectionResetError as ex:
     logger.critical(f"ConnectionResetError: {ex}")
     raise SystemExit(f"ConnectionResetError: {ex}")
 except Exception as ex:
-    logger.critical(f"Unexpected error: {ex}")
-    raise SystemExit(f"Critical unexpected error: {ex}")
+    # Log the full traceback: library errors (for example a KeyError while
+    # parsing gateway payloads) are unreadable from str(ex) alone.
+    logger.critical(f"Unexpected error: {type(ex).__name__}: {ex!r}", exc_info=True)
+    raise SystemExit(f"Critical unexpected error: {type(ex).__name__}: {ex!r}")
 finally:
     # Cleanup on exit - but only if we're in an event loop
     import asyncio
